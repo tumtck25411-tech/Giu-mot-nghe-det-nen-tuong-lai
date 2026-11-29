@@ -452,11 +452,11 @@ export default function CustomOrderPage() {
                     }`}
                   >
                     {/* Ảnh sản phẩm thực tế (25–30% card width, vuông, bo góc nhẹ) */}
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 aspect-square rounded-xl overflow-hidden shrink-0 border border-[#E8DFC8]/70 bg-[#FAF5EC] relative">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 aspect-square rounded-xl overflow-hidden shrink-0 border border-[#E8DFC8]/70 bg-[#FAF5EC] relative flex items-center justify-center">
                       <img
                         src={prod.image}
                         alt={prod.name}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className={`w-full h-full ${prod.category === 'Ví' || prod.id.includes('vi') ? 'object-contain p-1.5' : 'object-cover'} transition-transform duration-300 group-hover:scale-105`}
                         loading="lazy"
                       />
                     </div>
@@ -760,8 +760,12 @@ export default function CustomOrderPage() {
                 <div className="space-y-3">
                   {/* 1. Sản phẩm */}
                   <div className="p-3.5 bg-[#FFFDF9] rounded-xl border border-[#E8DFC8] flex items-center gap-3.5">
-                    <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#E8DFC8]/70 bg-[#FAF5EC]">
-                      <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full object-cover" />
+                    <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#E8DFC8]/70 bg-[#FAF5EC] flex items-center justify-center">
+                      <img
+                        src={selectedProduct.image}
+                        alt={selectedProduct.name}
+                        className={`w-full h-full ${selectedProduct.category === 'Ví' || selectedProduct.id.includes('vi') ? 'object-contain p-1' : 'object-cover'}`}
+                      />
                     </div>
                     <div className="min-w-0 flex-1">
                       <span className="text-[11px] text-[#8A7E72] uppercase block font-semibold">1. Loại sản phẩm:</span>

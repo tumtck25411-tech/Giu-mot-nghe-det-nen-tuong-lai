@@ -15,17 +15,17 @@ import {
 import { getCartTotal, getProducts, getArtisans, getMotifs, getCustomerSession } from '@/lib/data-store';
 import { Product, Artisan, Motif, CustomerUser } from '@/types';
 
-// SUB-CATEGORIES FOR "SẢN PHẨM" DROPDOWN - CLEAN & MINIMALIST
+// SUB-CATEGORIES FOR "SẢN PHẨM" DROPDOWN - CLEAN & MINIMALIST TITLES ONLY
 const PRODUCT_CATEGORIES = [
-  { id: 'all', name: 'Tất cả sản phẩm', filterKey: 'all', count: 57, desc: 'Trọn bộ 57 tác phẩm dệt cửi hông độc bản' },
-  { id: 'scarf', name: 'Khăn quàng cổ', filterKey: 'scarf', count: 28, desc: 'Bông Kơpăh mềm mại, dải tua rua đặc trưng' },
-  { id: 'crossbag', name: 'Túi đeo chéo', filterKey: 'crossbag', count: 9, desc: 'Dệt cửi hông, quai sợi đôi bền chắc' },
-  { id: 'wallet', name: 'Ví cầm tay', filterKey: 'wallet', count: 7, desc: 'Đựng điện thoại, thẻ, hoa văn bảo hộ' },
-  { id: 'apron', name: 'Tạp dề thổ cẩm', filterKey: 'apron', count: 5, desc: 'Chống bám bụi, túi ngực tiện dụng' },
-  { id: 'tote', name: 'Túi tote thổ cẩm', filterKey: 'tote', count: 3, desc: 'Sức chứa rộng rãi đựng vừa laptop' },
-  { id: 'dress', name: 'Váy nữ lễ hội', filterKey: 'dress', count: 2, desc: 'Váy quấn nguyên khổ may đo theo eo' },
-  { id: 'shirt', name: 'Áo nam truyền thống', filterKey: 'shirt', count: 2, desc: 'Áo cổ tròn xẻ ngực hoa văn hộ thân' },
-  { id: 'gourd', name: 'Bầu nước truyền thống', filterKey: 'gourd', count: 1, desc: 'Bầu rừng sáp ong quàng đai thổ cẩm' },
+  { id: 'all', name: 'Tất cả sản phẩm', filterKey: 'all', count: 57 },
+  { id: 'scarf', name: 'Khăn quàng cổ', filterKey: 'scarf', count: 28 },
+  { id: 'crossbag', name: 'Túi đeo chéo', filterKey: 'crossbag', count: 9 },
+  { id: 'wallet', name: 'Ví cầm tay', filterKey: 'wallet', count: 7 },
+  { id: 'apron', name: 'Tạp dề', filterKey: 'apron', count: 5 },
+  { id: 'tote', name: 'Túi tote', filterKey: 'tote', count: 3 },
+  { id: 'dress', name: 'Váy', filterKey: 'dress', count: 2 },
+  { id: 'shirt', name: 'Áo nam', filterKey: 'shirt', count: 2 },
+  { id: 'gourd', name: 'Bầu nước', filterKey: 'gourd', count: 1 },
 ];
 
 const NAV_ITEMS = [
@@ -209,48 +209,43 @@ export default function Header() {
                       {/* DROPDOWN MENU SỔ XUỐNG CÁC PHÂN LOẠI SẢN PHẨM */}
                       {productDropdownOpen && (
                         <div
-                          className="absolute top-full left-0 mt-2 w-[440px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                          className="absolute top-full left-0 mt-2 w-[340px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                           onMouseEnter={handleMouseEnterProduct}
                           onMouseLeave={handleMouseLeaveProduct}
                         >
                           <div className="px-3 py-2 border-b border-[#E8E2D9] flex items-center justify-between">
                             <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E4D38]">
-                              DANH MỤC THỔ CẨM JRAI
+                              Danh mục sản phẩm
                             </span>
                             <Link
                               href="/products"
                               onClick={() => setProductDropdownOpen(false)}
-                              className="text-xs text-[#6E4C38] hover:text-[#1E4D38] flex items-center gap-1 font-bold"
+                              className="text-xs text-[#6E4C38] hover:text-[#1E4D38] flex items-center gap-1 font-semibold"
                             >
-                              Tất cả 57 mẫu <ArrowRight className="w-3 h-3" />
+                              Tất cả (57) <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-1.5 p-2">
+                          <div className="grid grid-cols-2 gap-1 p-1.5">
                             {PRODUCT_CATEGORIES.map((cat) => (
                               <Link
                                 key={cat.id}
                                 href={cat.id === 'all' ? '/products' : `/products?category=${cat.filterKey}`}
                                 onClick={() => setProductDropdownOpen(false)}
-                                className="p-2.5 rounded-xl hover:bg-[#FAF8F5] group transition-all flex flex-col justify-between border border-transparent hover:border-[#E8E2D9]"
+                                className="px-3 py-2 rounded-xl hover:bg-[#FAF8F5] group transition-all flex items-center justify-between border border-transparent hover:border-[#E8E2D9]"
                               >
-                                <div className="flex items-center justify-between gap-1">
-                                  <span className="text-xs font-bold text-[#1F1D1B] group-hover:text-[#1E4D38] transition-colors truncate">
-                                    {cat.name}
-                                  </span>
-                                  <span className="text-[10px] font-mono font-bold bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors">
-                                    {cat.count}
-                                  </span>
-                                </div>
-                                <span className="text-[11px] text-[#7A726A] truncate mt-1">
-                                  {cat.desc}
+                                <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#1E4D38] transition-colors truncate">
+                                  {cat.name}
+                                </span>
+                                <span className="text-[10px] font-mono font-medium bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-1">
+                                  {cat.count}
                                 </span>
                               </Link>
                             ))}
                           </div>
 
                           <div className="p-2.5 bg-[#FAF8F5] rounded-xl border border-[#E8E2D9] mt-1 flex items-center justify-between text-xs">
-                            <span className="text-[#59524C]">Cần may đo theo cỡ & phối màu riêng?</span>
+                            <span className="text-[#59524C]">Cần dệt theo cỡ riêng?</span>
                             <Link
                               href="/custom-order"
                               onClick={() => setProductDropdownOpen(false)}

@@ -1198,9 +1198,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     "price": 150000,
     "original_price": 172000,
     "description": "Trên từng sợi chỉ của chiếc khăn thổ cẩm, nghệ nhân H’ Uyên Niê gửi gắm câu chuyện về người làm rẫy, dòng cá suối, tiếng chày giã gạo ban mai và những ước vọng bình dị của cộng đồng Jrai.",
-    "image_url": "/images/products/vi004.png",
+    "image_url": "/images/products/vi004.jpg",
     "additional_images": [
-      "/images/products/vi004.png"
+      "/images/products/vi004.jpg",
+      "/images/vi-v002.jpg"
     ],
     "production_time": "3 ngày dệt tay tỉ mỉ",
     "production_days": 3,
@@ -1275,9 +1276,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     "price": 150000,
     "original_price": 172000,
     "description": "Con Gà Mơ-nơ̆ – Biểu tượng khởi đầu, vươn mình đến những chân trời mới",
-    "image_url": "/images/products/vi005.png",
+    "image_url": "/images/products/vi005.jpg",
     "additional_images": [
-      "/images/products/vi005.png"
+      "/images/products/vi005.jpg",
+      "/images/vi-v004.jpg"
     ],
     "production_time": "5 ngày dệt tay tỉ mỉ",
     "production_days": 5,

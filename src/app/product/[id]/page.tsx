@@ -216,11 +216,13 @@ export default function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left Column: Image Gallery (5 Cols) */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-square bg-[#FFFDF9] rounded-2xl overflow-hidden border border-[#E8DFC8] shadow-xs">
+            <div className="relative aspect-square bg-[#FAF5EC] rounded-2xl overflow-hidden border border-[#E8DFC8] shadow-xs flex items-center justify-center p-3">
               <img
                 src={activeImage || product.image_url}
                 alt={product.name}
-                className="w-full h-full object-cover transition-all duration-300"
+                className={`w-full h-full ${
+                  product.category === 'wallet' ? 'object-contain' : 'object-cover'
+                } transition-all duration-300`}
               />
               <div className="absolute top-4 left-4 flex flex-col gap-2">
                 <span className="bg-[#174C38] text-[#FFFDF9] text-xs font-medium uppercase px-3 py-1 rounded-full shadow-xs">
@@ -237,25 +239,37 @@ export default function ProductDetailPage() {
               <div className="flex gap-3 overflow-x-auto pb-2">
                 <button
                   onClick={() => setActiveImage(product.image_url)}
-                  className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition ${
+                  className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition flex items-center justify-center bg-[#FAF5EC] p-1 ${
                     activeImage === product.image_url
                       ? 'border-[#174C38] ring-2 ring-[#174C38]/30'
                       : 'border-[#E8DFC8] opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img src={product.image_url} alt="Main" className="w-full h-full object-cover" />
+                  <img
+                    src={product.image_url}
+                    alt="Main"
+                    className={`w-full h-full ${
+                      product.category === 'wallet' ? 'object-contain' : 'object-cover'
+                    }`}
+                  />
                 </button>
                 {product.additional_images.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveImage(img)}
-                    className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition ${
+                    className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition flex items-center justify-center bg-[#FAF5EC] p-1 ${
                       activeImage === img
                         ? 'border-[#174C38] ring-2 ring-[#174C38]/30'
                         : 'border-[#E8DFC8] opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`Extra ${idx}`} className="w-full h-full object-cover" />
+                    <img
+                      src={img}
+                      alt={`Extra ${idx}`}
+                      className={`w-full h-full ${
+                        product.category === 'wallet' ? 'object-contain' : 'object-cover'
+                      }`}
+                    />
                   </button>
                 ))}
               </div>
