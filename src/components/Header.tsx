@@ -209,7 +209,7 @@ export default function Header() {
                       {/* DROPDOWN MENU SỔ XUỐNG CÁC PHÂN LOẠI SẢN PHẨM */}
                       {productDropdownOpen && (
                         <div
-                          className="absolute top-full left-0 mt-2 w-[380px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                          className="absolute top-full left-0 mt-2 w-[400px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                           onMouseEnter={handleMouseEnterProduct}
                           onMouseLeave={handleMouseLeaveProduct}
                         >
@@ -237,7 +237,7 @@ export default function Header() {
                                 <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#1E4D38] transition-colors truncate">
                                   {cat.name}
                                 </span>
-                                <span className="text-[10px] font-mono font-medium bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-2">
+                                <span className="text-[10px] font-mono font-medium bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-auto mr-1">
                                   {cat.count}
                                 </span>
                               </Link>

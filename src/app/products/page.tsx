@@ -32,8 +32,8 @@ const CATEGORIES = [
   { id: 'wallet', name: 'Ví cầm tay', filterKey: 'wallet', count: 7 },
   { id: 'apron', name: 'Tạp dề', filterKey: 'apron', count: 5 },
   { id: 'tote', name: 'Túi tote', filterKey: 'tote', count: 3 },
-  { id: 'dress', name: 'Váy nữ lễ hội', filterKey: 'dress', count: 2 },
-  { id: 'shirt', name: 'Áo nam truyền thống', filterKey: 'shirt', count: 2 },
+  { id: 'dress', name: 'Váy', filterKey: 'dress', count: 2 },
+  { id: 'shirt', name: 'Áo nam', filterKey: 'shirt', count: 2 },
   { id: 'gourd', name: 'Bầu nước', filterKey: 'gourd', count: 1 },
 ];
 
