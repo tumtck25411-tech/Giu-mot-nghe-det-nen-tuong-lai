@@ -456,7 +456,7 @@ export default function CustomOrderPage() {
                       <img
                         src={prod.image}
                         alt={prod.name}
-                        className={`w-full h-full ${prod.category === 'Ví' || prod.id.includes('vi') ? 'object-contain p-1.5' : 'object-cover'} transition-transform duration-300 group-hover:scale-105`}
+                        className="w-full h-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
                     </div>

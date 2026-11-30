@@ -756,7 +756,7 @@ export default function CheckoutPage() {
                   <img
                     src={item.product?.image_url}
                     alt={item.product?.name}
-                    className="w-12 h-12 object-cover rounded-xl border border-[#E5DACB] bg-[#FBF8F3] shrink-0"
+                    className="w-12 h-12 object-contain p-0.5 rounded-xl border border-[#E5DACB] bg-[#FBF8F3] shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-bold text-[#1F1D1B] line-clamp-2 leading-snug">{item.product?.name}</p>

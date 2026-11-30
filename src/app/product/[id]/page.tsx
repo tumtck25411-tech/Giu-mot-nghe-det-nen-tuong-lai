@@ -220,9 +220,7 @@ export default function ProductDetailPage() {
               <img
                 src={activeImage || product.image_url}
                 alt={product.name}
-                className={`absolute inset-0 w-full h-full ${
-                  product.category === 'wallet' ? 'object-contain p-4' : 'object-cover'
-                } transition-all duration-300`}
+                className="absolute inset-0 w-full h-full object-contain p-4 transition-all duration-300"
               />
               <div className="absolute top-4 left-4 flex flex-col gap-2">
                 <span className="bg-[#174C38] text-[#FFFDF9] text-xs font-medium uppercase px-3 py-1 rounded-full shadow-xs">
@@ -248,9 +246,7 @@ export default function ProductDetailPage() {
                   <img
                     src={product.image_url}
                     alt="Main"
-                    className={`absolute inset-0 w-full h-full ${
-                      product.category === 'wallet' ? 'object-contain p-1' : 'object-cover'
-                    }`}
+                    className="absolute inset-0 w-full h-full object-contain p-1"
                   />
                 </button>
                 {product.additional_images.map((img, idx) => (
@@ -266,9 +262,7 @@ export default function ProductDetailPage() {
                     <img
                       src={img}
                       alt={`Extra ${idx}`}
-                      className={`absolute inset-0 w-full h-full ${
-                        product.category === 'wallet' ? 'object-contain p-1' : 'object-cover'
-                      }`}
+                      className="absolute inset-0 w-full h-full object-contain p-1"
                     />
                   </button>
                 ))}
@@ -728,7 +722,7 @@ export default function ProductDetailPage() {
                   <img
                     src={rp.image_url}
                     alt={rp.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    className={`w-full h-full ${rp.category === 'wallet' || rp.image_url.endsWith('.png') ? 'object-contain p-2' : 'object-cover'} group-hover:scale-105 transition duration-300`}
                   />
                 </div>
                 <div className="p-4 space-y-2">

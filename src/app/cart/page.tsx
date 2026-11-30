@@ -170,7 +170,7 @@ export default function CartPage() {
                       <img
                         src={item.product?.image_url}
                         alt={item.product?.name}
-                        className="w-20 h-20 object-cover rounded-xl border border-[#E8DFC8] shrink-0 bg-[#FAF5EC]"
+                        className="w-20 h-20 object-contain p-1 rounded-xl border border-[#E8DFC8] shrink-0 bg-[#FAF5EC]"
                       />
                       <div>
                         <span className="text-[11px] font-mono text-[#C99A45] px-2 py-0.5 rounded-full bg-[#FAF5EC] border border-[#E8DFC8]">

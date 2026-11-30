@@ -959,7 +959,7 @@ export default function HomePage() {
                   <img
                     src={p.image_url}
                     alt={p.name}
-                    className={`product-img ${p.category === 'wallet' ? '!object-contain p-2 bg-[#FAF5EC]' : ''}`}
+                    className={`product-img ${p.category === 'wallet' || p.image_url.endsWith('.png') ? '!object-contain p-2 bg-[#FAF5EC]' : ''}`}
                     loading="lazy"
                   />
                   <span className="product-hours-badge">
@@ -1807,7 +1807,7 @@ export default function HomePage() {
                     <img
                       src={product.image_url}
                       alt={product.name}
-                      className={`absolute inset-0 w-full h-full ${product.category === 'wallet' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
+                      className={`absolute inset-0 w-full h-full ${product.category === 'wallet' || product.image_url.endsWith('.png') ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
                       loading="lazy"
                     />
 
@@ -1973,7 +1973,7 @@ export default function HomePage() {
                 <img
                   src={selectedProduct.image_url}
                   alt={selectedProduct.name}
-                  className={`absolute inset-0 w-full h-full ${selectedProduct.category === 'wallet' ? 'object-contain p-2' : 'object-cover'}`}
+                  className="absolute inset-0 w-full h-full object-contain p-2"
                 />
               </div>
 

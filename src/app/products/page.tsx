@@ -338,7 +338,7 @@ function ProductsContent() {
                       src={p.image_url}
                       alt={p.name}
                       className={`absolute inset-0 w-full h-full ${
-                        p.category === 'wallet' ? 'object-contain p-2.5' : 'object-cover'
+                        p.category === 'wallet' || p.image_url.endsWith('.png') ? 'object-contain p-2.5' : 'object-cover'
                       } group-hover:scale-105 transition-transform duration-500`}
                     />
 

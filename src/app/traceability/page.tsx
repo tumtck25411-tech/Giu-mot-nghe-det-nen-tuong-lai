@@ -487,7 +487,7 @@ function TraceabilityContent() {
                     <img
                       src={product.image_url}
                       alt={product.name}
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full ${product.category === 'wallet' || product.image_url.endsWith('.png') ? 'object-contain p-2' : 'object-cover'}`}
                     />
                   </div>
 

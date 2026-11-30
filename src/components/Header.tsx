@@ -606,7 +606,7 @@ export default function Header() {
                             <img
                               src={p.image_url}
                               alt={p.name}
-                              className="w-12 h-12 rounded-lg object-cover bg-white shrink-0 border border-[#E8E2D9]"
+                              className="w-12 h-12 rounded-lg object-contain p-0.5 bg-white shrink-0 border border-[#E8E2D9]"
                             />
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-[#1F1D1B] truncate">{p.name}</p>

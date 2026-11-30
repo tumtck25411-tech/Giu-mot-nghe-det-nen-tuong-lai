@@ -209,7 +209,7 @@ export default function ArtisanDetailPage() {
                     <img
                       src={p.image_url}
                       alt={p.name}
-                      className="w-full h-full object-cover group-hover:scale-103 transition duration-300"
+                      className={`w-full h-full ${p.category === 'wallet' || p.image_url.endsWith('.png') ? 'object-contain p-2' : 'object-cover'} group-hover:scale-103 transition duration-300`}
                     />
                   </div>
                   <div className="p-4 space-y-2">
