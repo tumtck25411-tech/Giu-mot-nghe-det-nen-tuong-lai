@@ -209,11 +209,20 @@ export default function Header() {
                       {/* DROPDOWN MENU SỔ XUỐNG CÁC PHÂN LOẠI SẢN PHẨM */}
                       {productDropdownOpen && (
                         <div
-                          className="absolute top-full left-0 mt-2 w-[420px] bg-[#FFFDF9] border border-[#E8E2D9] rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                          className="absolute top-full left-0 mt-2 bg-[#FFFDF9] border border-[#E8E2D9] rounded-2xl shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                          style={{
+                            width: '420px',
+                            padding: '18px 20px',
+                            boxSizing: 'border-box',
+                            boxShadow: '0 20px 40px -12px rgba(23,76,56,0.18)',
+                          }}
                           onMouseEnter={handleMouseEnterProduct}
                           onMouseLeave={handleMouseLeaveProduct}
                         >
-                          <div className="px-3 pb-3 border-b border-[#E8E2D9] flex items-center justify-between">
+                          <div
+                            className="flex items-center justify-between border-b border-[#E8E2D9]"
+                            style={{ paddingBottom: '12px', marginBottom: '10px' }}
+                          >
                             <span className="text-[12px] font-bold uppercase tracking-wider text-[#174C38]">
                               Danh mục sản phẩm
                             </span>
@@ -226,25 +235,59 @@ export default function Header() {
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2 py-3">
+                          <div
+                            style={{
+                              display: 'grid',
+                              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                              gap: '8px 12px',
+                              padding: '4px 0 12px 0',
+                            }}
+                          >
                             {PRODUCT_CATEGORIES.map((cat) => (
                               <Link
                                 key={cat.id}
                                 href={cat.id === 'all' ? '/products' : `/products?category=${cat.filterKey}`}
                                 onClick={() => setProductDropdownOpen(false)}
-                                className="px-3.5 py-2 rounded-xl hover:bg-[#FAF5EC] group transition-all flex items-center justify-between border border-transparent hover:border-[#E8DFC8]"
+                                className="group transition-all hover:bg-[#FAF5EC] border border-transparent hover:border-[#E8DFC8]"
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  padding: '8px 12px',
+                                  borderRadius: '12px',
+                                  boxSizing: 'border-box',
+                                  textDecoration: 'none',
+                                }}
                               >
                                 <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#174C38] transition-colors truncate">
                                   {cat.name}
                                 </span>
-                                <span className="text-[10px] font-mono font-medium bg-[#FAF5EC] group-hover:bg-[#174C38] text-[#59524C] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-2">
+                                <span
+                                  className="font-mono text-[#59524C] group-hover:bg-[#174C38] group-hover:text-white transition-colors"
+                                  style={{
+                                    fontSize: '11px',
+                                    fontWeight: 600,
+                                    padding: '2px 8px',
+                                    borderRadius: '9999px',
+                                    backgroundColor: '#FAF5EC',
+                                    marginLeft: '8px',
+                                    flexShrink: 0,
+                                  }}
+                                >
                                   {cat.count}
                                 </span>
                               </Link>
                             ))}
                           </div>
 
-                          <div className="p-3 bg-[#FAF5EC] rounded-xl border border-[#E8DFC8] flex items-center justify-between text-xs">
+                          <div
+                            className="rounded-xl border border-[#E8DFC8] flex items-center justify-between text-xs"
+                            style={{
+                              backgroundColor: '#FAF5EC',
+                              padding: '10px 14px',
+                              boxSizing: 'border-box',
+                            }}
+                          >
                             <span className="text-[#59524C]">Cần dệt theo cỡ riêng?</span>
                             <Link
                               href="/custom-order"
