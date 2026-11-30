@@ -209,47 +209,47 @@ export default function Header() {
                       {/* DROPDOWN MENU SỔ XUỐNG CÁC PHÂN LOẠI SẢN PHẨM */}
                       {productDropdownOpen && (
                         <div
-                          className="absolute top-full left-0 mt-2 w-[400px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                          className="absolute top-full left-0 mt-2 w-[420px] bg-[#FFFDF9] border border-[#E8E2D9] rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                           onMouseEnter={handleMouseEnterProduct}
                           onMouseLeave={handleMouseLeaveProduct}
                         >
-                          <div className="px-3 py-2 border-b border-[#E8E2D9] flex items-center justify-between">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E4D38]">
+                          <div className="px-3 pb-3 border-b border-[#E8E2D9] flex items-center justify-between">
+                            <span className="text-[12px] font-bold uppercase tracking-wider text-[#174C38]">
                               Danh mục sản phẩm
                             </span>
                             <Link
                               href="/products"
                               onClick={() => setProductDropdownOpen(false)}
-                              className="text-xs text-[#6E4C38] hover:text-[#1E4D38] flex items-center gap-1 font-semibold"
+                              className="text-xs text-[#C99A45] hover:text-[#174C38] flex items-center gap-1 font-semibold transition-colors"
                             >
-                              Tất cả (57) <ArrowRight className="w-3 h-3" />
+                              Tất cả 57 mẫu <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-1.5 p-2">
+                          <div className="grid grid-cols-2 gap-2 py-3">
                             {PRODUCT_CATEGORIES.map((cat) => (
                               <Link
                                 key={cat.id}
                                 href={cat.id === 'all' ? '/products' : `/products?category=${cat.filterKey}`}
                                 onClick={() => setProductDropdownOpen(false)}
-                                className="px-3 py-2 rounded-xl hover:bg-[#FAF8F5] group transition-all flex items-center justify-between border border-transparent hover:border-[#E8E2D9]"
+                                className="px-3.5 py-2 rounded-xl hover:bg-[#FAF5EC] group transition-all flex items-center justify-between border border-transparent hover:border-[#E8DFC8]"
                               >
-                                <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#1E4D38] transition-colors truncate">
+                                <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#174C38] transition-colors truncate">
                                   {cat.name}
                                 </span>
-                                <span className="text-[10px] font-mono font-medium bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-auto mr-1">
+                                <span className="text-[10px] font-mono font-medium bg-[#FAF5EC] group-hover:bg-[#174C38] text-[#59524C] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-2">
                                   {cat.count}
                                 </span>
                               </Link>
                             ))}
                           </div>
 
-                          <div className="p-2.5 bg-[#FAF8F5] rounded-xl border border-[#E8E2D9] mt-1 flex items-center justify-between text-xs">
+                          <div className="p-3 bg-[#FAF5EC] rounded-xl border border-[#E8DFC8] flex items-center justify-between text-xs">
                             <span className="text-[#59524C]">Cần dệt theo cỡ riêng?</span>
                             <Link
                               href="/custom-order"
                               onClick={() => setProductDropdownOpen(false)}
-                              className="text-[#1E4D38] font-bold hover:underline flex items-center gap-1"
+                              className="text-[#174C38] font-bold hover:underline flex items-center gap-1"
                             >
                               Đặt may riêng &rarr;
                             </Link>

@@ -201,7 +201,7 @@ function ProductsContent() {
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.filterKey)}
                     type="button"
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+                    className={`pl-3.5 pr-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
                       isActive
                         ? 'bg-[#174C38] text-[#FFFDF9] shadow-xs'
                         : 'bg-[#FAF5EC] hover:bg-[#E8DFC8] text-[#59524C] hover:text-[#174C38] border border-[#E8DFC8]'
@@ -209,7 +209,7 @@ function ProductsContent() {
                   >
                     <span>{cat.name}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-mono ml-0.5 ${
                         isActive
                           ? 'bg-white/20 text-[#FFFDF9]'
                           : 'bg-[#E8DFC8] text-[#59524C]'
