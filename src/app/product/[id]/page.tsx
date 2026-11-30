@@ -216,12 +216,12 @@ export default function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left Column: Image Gallery (5 Cols) */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-square bg-[#FAF5EC] rounded-2xl overflow-hidden border border-[#E8DFC8] shadow-xs flex items-center justify-center p-3">
+            <div className="relative aspect-square bg-[#FAF5EC] rounded-2xl overflow-hidden border border-[#E8DFC8] shadow-xs">
               <img
                 src={activeImage || product.image_url}
                 alt={product.name}
-                className={`w-full h-full ${
-                  product.category === 'wallet' ? 'object-contain' : 'object-cover'
+                className={`absolute inset-0 w-full h-full ${
+                  product.category === 'wallet' ? 'object-contain p-4' : 'object-cover'
                 } transition-all duration-300`}
               />
               <div className="absolute top-4 left-4 flex flex-col gap-2">
@@ -239,7 +239,7 @@ export default function ProductDetailPage() {
               <div className="flex gap-3 overflow-x-auto pb-2">
                 <button
                   onClick={() => setActiveImage(product.image_url)}
-                  className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition flex items-center justify-center bg-[#FAF5EC] p-1 ${
+                  className={`relative w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition bg-[#FAF5EC] ${
                     activeImage === product.image_url
                       ? 'border-[#174C38] ring-2 ring-[#174C38]/30'
                       : 'border-[#E8DFC8] opacity-70 hover:opacity-100'
@@ -248,8 +248,8 @@ export default function ProductDetailPage() {
                   <img
                     src={product.image_url}
                     alt="Main"
-                    className={`w-full h-full ${
-                      product.category === 'wallet' ? 'object-contain' : 'object-cover'
+                    className={`absolute inset-0 w-full h-full ${
+                      product.category === 'wallet' ? 'object-contain p-1' : 'object-cover'
                     }`}
                   />
                 </button>
@@ -257,7 +257,7 @@ export default function ProductDetailPage() {
                   <button
                     key={idx}
                     onClick={() => setActiveImage(img)}
-                    className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition flex items-center justify-center bg-[#FAF5EC] p-1 ${
+                    className={`relative w-20 h-20 rounded-xl overflow-hidden border shrink-0 transition bg-[#FAF5EC] ${
                       activeImage === img
                         ? 'border-[#174C38] ring-2 ring-[#174C38]/30'
                         : 'border-[#E8DFC8] opacity-70 hover:opacity-100'
@@ -266,8 +266,8 @@ export default function ProductDetailPage() {
                     <img
                       src={img}
                       alt={`Extra ${idx}`}
-                      className={`w-full h-full ${
-                        product.category === 'wallet' ? 'object-contain' : 'object-cover'
+                      className={`absolute inset-0 w-full h-full ${
+                        product.category === 'wallet' ? 'object-contain p-1' : 'object-cover'
                       }`}
                     />
                   </button>

@@ -337,9 +337,9 @@ function ProductsContent() {
                     <img
                       src={p.image_url}
                       alt={p.name}
-                      className={`w-full h-full ${
-                        p.category === 'wallet' ? 'object-contain p-2' : 'object-cover'
-                      } group-hover:scale-103 transition-transform duration-500`}
+                      className={`absolute inset-0 w-full h-full ${
+                        p.category === 'wallet' ? 'object-contain p-2.5' : 'object-cover'
+                      } group-hover:scale-105 transition-transform duration-500`}
                     />
 
                     {/* Top-Left Category & Code */}

@@ -1807,7 +1807,7 @@ export default function HomePage() {
                     <img
                       src={product.image_url}
                       alt={product.name}
-                      className={`w-full h-full ${product.category === 'wallet' ? 'object-contain p-2' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
+                      className={`absolute inset-0 w-full h-full ${product.category === 'wallet' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
                       loading="lazy"
                     />
 
@@ -1969,11 +1969,11 @@ export default function HomePage() {
             </button>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[#E5DACB] bg-[#FBF8F3] flex items-center justify-center">
+              <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#E5DACB] bg-[#FBF8F3]">
                 <img
                   src={selectedProduct.image_url}
                   alt={selectedProduct.name}
-                  className={`w-full h-full ${selectedProduct.category === 'wallet' ? 'object-contain p-2' : 'object-cover'}`}
+                  className={`absolute inset-0 w-full h-full ${selectedProduct.category === 'wallet' ? 'object-contain p-2' : 'object-cover'}`}
                 />
               </div>
 

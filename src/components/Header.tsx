@@ -209,7 +209,7 @@ export default function Header() {
                       {/* DROPDOWN MENU SỔ XUỐNG CÁC PHÂN LOẠI SẢN PHẨM */}
                       {productDropdownOpen && (
                         <div
-                          className="absolute top-full left-0 mt-2 w-[340px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                          className="absolute top-full left-0 mt-2 w-[380px] bg-white border border-[#E8E2D9] rounded-2xl shadow-xl p-3.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                           onMouseEnter={handleMouseEnterProduct}
                           onMouseLeave={handleMouseLeaveProduct}
                         >
@@ -226,7 +226,7 @@ export default function Header() {
                             </Link>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-1 p-1.5">
+                          <div className="grid grid-cols-2 gap-1.5 p-2">
                             {PRODUCT_CATEGORIES.map((cat) => (
                               <Link
                                 key={cat.id}
@@ -237,7 +237,7 @@ export default function Header() {
                                 <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#1E4D38] transition-colors truncate">
                                   {cat.name}
                                 </span>
-                                <span className="text-[10px] font-mono font-medium bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-1">
+                                <span className="text-[10px] font-mono font-medium bg-[#F5F1E8] group-hover:bg-[#1E4D38] text-[#6E4C38] group-hover:text-white px-2 py-0.5 rounded-full shrink-0 transition-colors ml-2">
                                   {cat.count}
                                 </span>
                               </Link>
